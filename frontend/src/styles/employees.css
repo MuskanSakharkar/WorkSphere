@@ -1,0 +1,932 @@
+/* Employee Management Page */
+
+.employees-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.employees-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.employees-page-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.employees-page-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Add Employee Button */
+
+.add-employee-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-color: var(--primary);
+    border-radius: 8px;
+    background: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-employee-btn:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+.add-employee-btn svg {
+    font-size: 19px;
+}
+
+/* Employee Directory Panel */
+
+.employees-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.employees-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px;
+}
+
+.employees-panel-heading h3 {
+    margin: 0 0 5px;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.employees-panel-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.employee-count {
+    padding: 6px 12px;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Search and Filter Toolbar */
+
+.employees-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 0 24px 22px;
+}
+
+.employee-search {
+    position: relative;
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 380px;
+}
+
+.employee-search .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.employee-search .form-control {
+    min-height: 44px;
+    padding-left: 39px;
+    border-color: var(--border-color);
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+.employee-search .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.employee-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+.filter-icon {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    font-size: 18px;
+}
+
+.employee-filters .form-select {
+    width: auto;
+    max-width: 220px;
+    min-width: 135px;
+    min-height: 44px;
+    border-color: var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.employee-search .form-control:focus,
+.employee-filters .form-select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.clear-filters-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.clear-filters-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* Employee Table */
+
+.employee-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.employee-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.employee-table thead {
+    background: #f1f5f9;
+}
+
+.employee-table th {
+    padding: 15px 16px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.employee-table td {
+    padding: 17px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: #334155;
+    font-size: 13px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.employee-table th:first-child,
+.employee-table td:first-child {
+    padding-left: 24px;
+}
+
+.employee-table th:last-child,
+.employee-table td:last-child {
+    padding-right: 24px;
+}
+
+.employee-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.employee-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.employee-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Employee Identity */
+
+.employee-identity {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 200px;
+}
+
+.employee-identity-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    max-width: 250px;
+}
+
+.employee-name {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.employee-email {
+    color: var(--text-secondary);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.employee-salary {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.employee-date {
+    white-space: nowrap;
+}
+
+/* Edit and Delete Buttons */
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.employee-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background 0.2s,
+                border-color 0.2s;
+}
+
+.edit-action {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.edit-action:hover {
+    border-color: #bfdbfe;
+    background: #dbeafe;
+}
+
+.delete-action {
+    background: #fef2f2;
+    color: var(--danger);
+}
+
+.delete-action:hover {
+    border-color: #fecaca;
+    background: var(--danger-light);
+}
+
+/* Pagination */
+
+.employee-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.pagination-summary {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 18px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    border-color: #bfdbfe;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pagination-current {
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Loading and Error States */
+
+.employees-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 320px;
+    padding: 30px;
+}
+
+.employees-loading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.employees-error {
+    padding: 0 24px 24px;
+}
+
+/* Empty State */
+
+.employees-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    padding: 35px 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.employees-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.employees-empty h4 {
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.employees-empty p {
+    max-width: 320px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.employees-empty .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Shared Modal Styling */
+
+.employee-form-modal .modal-content,
+.delete-employee-modal .modal-content {
+    overflow: hidden;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.employee-form-modal .modal-content > form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.employee-form-modal .modal-header,
+.delete-employee-modal .modal-header {
+    align-items: flex-start;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.employee-form-modal .modal-body {
+    min-height: 0;
+    padding: 24px 26px;
+    overflow-y: auto;
+}
+
+.employee-form-modal .modal-footer,
+.delete-employee-modal .modal-footer {
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 18px 26px;
+    border-top: 1px solid var(--border-color);
+    background: #f8fafc;
+}
+
+.employee-form-modal .modal-footer .btn,
+.delete-employee-modal .modal-footer .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Add and Edit Employee Modal */
+
+.employee-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.employee-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: var(--primary);
+    font-size: 23px;
+}
+
+.employee-form-modal .modal-title {
+    margin-bottom: 4px;
+    color: var(--text-primary);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.employee-modal-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.form-section-title {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.employee-form-modal .form-label {
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.employee-form-modal .form-control,
+.employee-form-modal .form-select {
+    min-height: 46px;
+    min-width: 0;
+    border-color: var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.employee-form-modal .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.employee-form-modal .form-control:focus,
+.employee-form-modal .form-select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.employee-save-btn {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.employee-save-btn:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+/* Delete Confirmation Modal */
+
+.delete-employee-modal .modal-dialog {
+    max-width: 460px;
+}
+
+.delete-employee-modal .modal-header {
+    padding-bottom: 8px;
+    border-bottom: none;
+}
+
+.delete-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--danger-light);
+    color: var(--danger);
+    font-size: 25px;
+}
+
+.delete-employee-modal .modal-body {
+    padding: 14px 26px 26px;
+}
+
+.delete-employee-modal .modal-title {
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.delete-modal-description {
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.delete-modal-description strong {
+    color: var(--text-primary);
+}
+
+.delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 13px;
+}
+
+.delete-warning svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 17px;
+}
+
+.employee-delete-btn {
+    border-color: var(--danger);
+    background: var(--danger);
+}
+
+/* Success Notifications */
+
+.employee-toast-container {
+    position: fixed !important;
+    top: calc(var(--header-height) + 16px) !important;
+    right: 20px !important;
+    z-index: 1100;
+    max-width: calc(100vw - 40px);
+}
+
+.employee-success-toast {
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid var(--success);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.employee-success-toast .toast-header {
+    padding: 12px 14px;
+    color: var(--text-primary);
+}
+
+.employee-success-toast .toast-body {
+    padding: 14px;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Smaller Desktop Screens */
+
+@media (max-width: 1199px) {
+
+    .employee-search {
+        max-width: none;
+    }
+
+    .employees-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .employee-search {
+        flex: auto;
+    }
+}
+
+/* Tablets */
+
+@media (max-width: 991px) {
+
+    .employees-panel-heading {
+        padding: 20px;
+    }
+
+    .employees-toolbar {
+        padding: 0 20px 20px;
+    }
+
+    .employee-pagination {
+        padding: 16px 20px;
+    }
+}
+
+/* Smartphones */
+
+@media (max-width: 575px) {
+
+    .employees-page {
+        gap: 18px;
+    }
+
+    .employees-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .employees-page-heading h2 {
+        font-size: 24px;
+    }
+
+    .employees-page-heading p {
+        font-size: 13px;
+    }
+
+    .add-employee-btn {
+        width: 100%;
+    }
+
+    .employees-panel {
+        border-radius: 11px;
+    }
+
+    .employees-panel-heading {
+        padding: 16px;
+    }
+
+    .employees-panel-heading h3 {
+        font-size: 16px;
+    }
+
+    .employees-toolbar {
+        gap: 12px;
+        padding: 0 16px 16px;
+    }
+
+    .employee-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .filter-icon {
+        display: none;
+    }
+
+    .employee-filters .form-select {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        font-size: 16px;
+    }
+
+    .employee-search .form-control {
+        font-size: 16px;
+    }
+
+    .clear-filters-btn {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .employee-table th:first-child,
+    .employee-table td:first-child {
+        padding-left: 16px;
+    }
+
+    .employee-action-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .employee-pagination {
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+    }
+
+    .pagination-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .employees-error {
+        padding: 0 16px 16px;
+    }
+
+    .employees-empty {
+        min-height: 280px;
+    }
+
+    .employee-form-modal .modal-content {
+        border-radius: 0;
+    }
+
+    .employee-form-modal .modal-content > form {
+        flex: 1;
+    }
+
+    .employee-form-modal .modal-header,
+    .delete-employee-modal .modal-header {
+        padding: 18px;
+    }
+
+    .employee-form-modal .modal-body,
+    .delete-employee-modal .modal-body {
+        padding: 18px;
+    }
+
+    .employee-form-modal .modal-footer,
+    .delete-employee-modal .modal-footer {
+        flex-wrap: nowrap;
+        padding: 14px 18px;
+        padding-bottom: calc(
+            14px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+    .employee-form-modal .modal-footer .btn,
+    .delete-employee-modal .modal-footer .btn {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .employee-form-modal .form-control,
+    .employee-form-modal .form-select {
+        font-size: 16px;
+    }
+
+    .employee-form-modal .modal-title {
+        font-size: 19px;
+    }
+
+    .employee-modal-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .employee-modal-heading {
+        gap: 10px;
+    }
+
+    .delete-employee-modal .modal-dialog {
+        max-width: calc(100% - 24px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .employee-toast-container {
+        top: 76px !important;
+        right: 12px !important;
+        left: 12px !important;
+        width: auto;
+        max-width: none;
+    }
+
+    .employee-success-toast {
+        width: 100%;
+    }
+}
+
+/* Small Smartphones */
+
+@media (max-width: 359px) {
+
+    .employees-page-heading h2 {
+        font-size: 21px;
+    }
+
+    .employee-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .employees-panel-heading,
+    .employees-toolbar {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .employee-form-modal .modal-footer,
+    .delete-employee-modal .modal-footer {
+        flex-wrap: wrap;
+    }
+
+    .employee-form-modal .modal-footer .btn,
+    .delete-employee-modal .modal-footer .btn {
+        flex-basis: 100%;
+    }
+}

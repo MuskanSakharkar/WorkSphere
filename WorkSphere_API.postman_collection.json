@@ -1,0 +1,344 @@
+{
+  "info": {
+    "name": "WorkSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "WorkSphere local API. Set username and password locally. Run Get CSRF Token before registration/login and again after login or logout. Add Employee captures employeeId. Select a local Excel file for preview. Set exportIds to a JSON array of existing employee IDs. Use fictional data only."
+  },
+  "item": [
+    {
+      "name": "Get CSRF Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"csrfToken\", pm.response.json().token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/csrf"
+      },
+      "response": []
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\": \"Demo\",\n    \"lastName\": \"User\",\n    \"username\": \"{{username}}\",\n    \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      },
+      "response": []
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Current User",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Aarav Sharma\",\r\n    \"email\": \"aarav.sharma@example.com\",\r\n    \"department\": \"IT\",\r\n    \"designation\": \"Software Developer\",\r\n    \"salary\": 55000,\r\n    \"joiningDate\": \"2026-12-01\",\r\n    \"status\": \"Active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/employees"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Employee created\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"employeeId\", String(pm.response.json().id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employee by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Aarav Sharma\",\r\n    \"email\": \"aarav.sharma@example.com\",\r\n    \"department\": \"IT\",\r\n    \"designation\": \"Senior Software Developer\",\r\n    \"salary\": 75000,\r\n    \"joiningDate\": \"2026-12-01\",\r\n    \"status\": \"Active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Logout User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout"
+      },
+      "response": []
+    },
+    {
+      "name": "Bulk Import Employees",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"updateExisting\": false,\r\n    \"employees\": [\r\n        {\r\n            \"name\": \"Import Test Employee One\",\r\n            \"email\": \"import.test1@example.com\",\r\n            \"department\": \"IT\",\r\n            \"designation\": \"IT Manager\",\r\n            \"salary\": 95000,\r\n            \"joiningDate\": \"2026-12-01\",\r\n            \"status\": \"Active\"\r\n        },\r\n        {\r\n            \"name\": \"Import Test Employee Three\",\r\n            \"email\": \"import.test3@example.com\",\r\n            \"department\": \"Finance\",\r\n            \"designation\": \"Accountant\",\r\n            \"salary\": 50000,\r\n            \"joiningDate\": \"2026-12-10\",\r\n            \"status\": \"Active\"\r\n        },\r\n        {\r\n            \"name\": \"Duplicate Test Employee\",\r\n            \"email\": \"IMPORT.TEST3@example.com\",\r\n            \"department\": \"Finance\",\r\n            \"designation\": \"Accountant\",\r\n            \"salary\": 60000,\r\n            \"joiningDate\": \"2026-12-10\",\r\n            \"status\": \"Active\"\r\n        }\r\n    ]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/employees/import"
+      },
+      "response": []
+    },
+    {
+      "name": "Preview Excel Import",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/employees/import/excel",
+        "description": "Select a local .xlsx or .xls file in the file field before sending."
+      },
+      "response": []
+    },
+    {
+      "name": "Import Raw Employees",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"updateExisting\": true,\r\n    \"rows\": [\r\n        {\r\n            \"rowNumber\": 2,\r\n            \"name\": \"Excel Test Employee\",\r\n            \"email\": \"excel.test@example.com\",\r\n            \"department\": \"IT\",\r\n            \"designation\": \"Developer\",\r\n            \"salary\": \"60000\",\r\n            \"joiningDate\": \"2026-12-01\",\r\n            \"status\": \"Active\"\r\n        },\r\n        {\r\n            \"rowNumber\": 3,\r\n            \"name\": \"Import Test Employee One\",\r\n            \"email\": \"import.test1@example.com\",\r\n            \"department\": \"IT\",\r\n            \"designation\": \"IT Manager\",\r\n            \"salary\": \"95000\",\r\n            \"joiningDate\": \"2026-12-01\",\r\n            \"status\": \"Active\"\r\n        },\r\n        {\r\n            \"rowNumber\": 4,\r\n            \"name\": \"Invalid Salary Employee\",\r\n            \"email\": \"invalid.salary@example.com\",\r\n            \"department\": \"HR\",\r\n            \"designation\": \"Executive\",\r\n            \"salary\": \"abc\",\r\n            \"joiningDate\": \"2026-12-05\",\r\n            \"status\": \"Active\"\r\n        },\r\n        {\r\n            \"rowNumber\": 5,\r\n            \"name\": \"Invalid Date Employee\",\r\n            \"email\": \"invalid.date@example.com\",\r\n            \"department\": \"Finance\",\r\n            \"designation\": \"Accountant\",\r\n            \"salary\": \"45000\",\r\n            \"joiningDate\": \"invalid-date\",\r\n            \"status\": \"Active\"\r\n        }\r\n    ]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/employees/import/raw"
+      },
+      "response": []
+    },
+    {
+      "name": "Export Employees Excel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{exportIds}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/employees/export/excel",
+        "description": "Set exportIds to a JSON array of existing employee IDs, for example [3,4]."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8181",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "csrfToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "employeeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "exportIds",
+      "value": "[]",
+      "type": "string"
+    }
+  ]
+}

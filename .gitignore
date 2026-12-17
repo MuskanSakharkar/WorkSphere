@@ -1,0 +1,61 @@
+# Frontend dependencies and build files
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# Backend build files
+target/
+*.class
+*.jar.original
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+*.jks
+*.p12
+
+# IDE and editor configurations
+.metadata/
+.settings/
+.project
+.classpath
+.factorypath
+.springBeans
+.sts4-cache/
+.vscode/
+.idea/
+*.iml
+*.launch
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.local
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary import testing files
+employee_import_test.xlsx
+WorkSphere_Excel_Import_Test.xlsx
+WorkSphere_CSV_Import_Test.csv
+
+# Generated employee reports
+WorkSphere_Employees_*.xlsx
+WorkSphere_Employees_*.csv
+WorkSphere_Employees_*.pdf
+
+# Database backups
+*.sql.gz
+*.dump
+*.bak
