@@ -30,8 +30,21 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/register",
-                                 "/api/auth/csrf").permitAll()
+                .requestMatchers(
+                    "/",
+                    "/index.html",
+                    "/login",
+                    "/register",
+                    "/dashboard",
+                    "/employees",
+                    "/assets/**",
+                    "/worksphere.svg",
+                    "/favicon.svg",
+                    "/icons.svg",
+                    "/error",
+                    "/api/auth/register",
+                    "/api/auth/csrf"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
 
